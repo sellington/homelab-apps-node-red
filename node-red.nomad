@@ -19,7 +19,7 @@ job "node-red" {
       driver = "docker"
 
       config {
-        image = "nodered/node-red:latest"
+        image = "nodered/node-red@sha256:bd2379d53433fde18d3519ee2d808eec37a2cbfab048f4d061d9533a79a6ce20"
         force_pull = var.update
         ports = ["http"]
         volumes = [
