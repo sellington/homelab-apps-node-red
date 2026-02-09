@@ -1,0 +1,24 @@
+services:
+  node-red:
+    image: nodered/node-red:latest
+    container_name: node-red
+    environment:
+      - TZ=America/New_York
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /mnt/storage/node-red:/data
+    user: "1000:1000"
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.node-red.rule=Host(`node-red.lab.sellingtron.com`)"
+      - "traefik.http.routers.node-red.entrypoints=websecure"
+      - "traefik.http.routers.node-red.tls.certresolver=letsencrypt"
+      - "traefik.http.services.node-red.loadbalancer.server.port=1880"
+    restart: unless-stopped
+
+networks:
+  traefik:
+    external: true
